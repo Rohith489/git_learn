@@ -1,0 +1,277 @@
+[
+ {
+  "id": 0,
+  "q": "What is Git?",
+  "o": [
+   "A distributed version control system",
+   "A programming language",
+   "A cloud hosting website",
+   "A code editor"
+  ],
+  "why": "Git tracks changes to files and runs on your own computer."
+ },
+ {
+  "id": 1,
+  "q": "What is GitHub?",
+  "o": [
+   "A website that hosts Git repositories online",
+   "The same thing as Git",
+   "A Git command",
+   "A text editor"
+  ],
+  "why": "Git is the tool; GitHub is a service that stores Git repositories."
+ },
+ {
+  "id": 2,
+  "q": "How do you create a GitHub account?",
+  "o": [
+   "Go to github.com and choose Sign up",
+   "Run git signup in a terminal",
+   "Run git init",
+   "Install Git, which creates it automatically"
+  ],
+  "why": "Accounts are created on the GitHub website."
+ },
+ {
+  "id": 3,
+  "q": "What do you provide when signing up for GitHub?",
+  "o": [
+   "Email, a strong password and a username",
+   "Only a phone number",
+   "Your Git version",
+   "A repository URL"
+  ],
+  "why": "These three are the basics of a GitHub account."
+ },
+ {
+  "id": 4,
+  "q": "Which command sets the name used in your commits?",
+  "o": [
+   "git config --global user.name \"Your Name\"",
+   "git name set",
+   "git init --name",
+   "git commit --author-only"
+  ],
+  "why": "git config stores your identity."
+ },
+ {
+  "id": 5,
+  "q": "Which email should you configure in Git?",
+  "o": [
+   "The email linked to your GitHub account",
+   "Any random email",
+   "No email is ever needed",
+   "Your password"
+  ],
+  "why": "GitHub matches commits to your profile by email."
+ },
+ {
+  "id": 6,
+  "q": "Which command starts a new local repository?",
+  "o": [
+   "git init",
+   "git start",
+   "git new",
+   "git create"
+  ],
+  "why": "git init creates the .git folder."
+ },
+ {
+  "id": 7,
+  "q": "Which command shows changed, staged and untracked files?",
+  "o": [
+   "git status",
+   "git show",
+   "git list",
+   "git info"
+  ],
+  "why": "git status is the command to use most often."
+ },
+ {
+  "id": 8,
+  "q": "Which command stages index.html for the next commit?",
+  "o": [
+   "git add index.html",
+   "git commit index.html",
+   "git push index.html",
+   "git stage --all-remote"
+  ],
+  "why": "git add moves changes into the staging area."
+ },
+ {
+  "id": 9,
+  "q": "Which command saves staged changes with a message?",
+  "o": [
+   "git commit -m \"message\"",
+   "git save -m \"message\"",
+   "git push -m \"message\"",
+   "git add -m \"message\""
+  ],
+  "why": "git commit records a snapshot."
+ },
+ {
+  "id": 10,
+  "q": "What are the three areas of local Git work?",
+  "o": [
+   "Working directory, staging area, repository",
+   "Browser, server, database",
+   "Branch, tag, remote",
+   "Clone, fork, pull"
+  ],
+  "why": "Files move working directory → staging → repository."
+ },
+ {
+  "id": 11,
+  "q": "Which command renames your current branch to main?",
+  "o": [
+   "git branch -M main",
+   "git rename main",
+   "git switch --rename main",
+   "git main"
+  ],
+  "why": "-M forces the rename, even if main already exists."
+ },
+ {
+  "id": 12,
+  "q": "Which command links your local repo to a GitHub repo?",
+  "o": [
+   "git remote add origin <url>",
+   "git connect <url>",
+   "git link origin <url>",
+   "git clone origin <url>"
+  ],
+  "why": "It registers a remote called origin."
+ },
+ {
+  "id": 13,
+  "q": "In 'git remote add origin <url>', what is 'origin'?",
+  "o": [
+   "The conventional name for the remote",
+   "A required keyword for the URL",
+   "Your username",
+   "The first commit"
+  ],
+  "why": "origin is just a nickname for the remote URL."
+ },
+ {
+  "id": 14,
+  "q": "Which command pushes your first code to GitHub?",
+  "o": [
+   "git push -u origin main",
+   "git upload main",
+   "git send origin",
+   "git commit --push"
+  ],
+  "why": "It uploads main and sets up tracking."
+ },
+ {
+  "id": 15,
+  "q": "What does -u do in 'git push -u origin main'?",
+  "o": [
+   "Sets the upstream so later 'git push' needs no arguments",
+   "Uploads only unstaged files",
+   "Undoes the last push",
+   "Updates Git itself"
+  ],
+  "why": "-u is short for --set-upstream."
+ },
+ {
+  "id": 16,
+  "q": "When pushing over HTTPS, what does GitHub require instead of your account password?",
+  "o": [
+   "A personal access token (or use SSH)",
+   "Your email address only",
+   "Nothing at all",
+   "Your Git version"
+  ],
+  "why": "Password authentication for Git operations is not supported on GitHub."
+ },
+ {
+  "id": 17,
+  "q": "Which command creates a modern SSH key for GitHub?",
+  "o": [
+   "ssh-keygen -t ed25519 -C \"your_email\"",
+   "git ssh create",
+   "git config ssh.key new",
+   "ssh-add --github"
+  ],
+  "why": "ed25519 is the recommended key type."
+ },
+ {
+  "id": 18,
+  "q": "Which part of an SSH key do you add to GitHub?",
+  "o": [
+   "The public key (.pub file)",
+   "The private key",
+   "Both keys",
+   "Neither, it is automatic"
+  ],
+  "why": "Never share your private key."
+ },
+ {
+  "id": 19,
+  "q": "Which file should you never commit?",
+  "o": [
+   "A file containing passwords or tokens, like .env",
+   "README.md",
+   "index.html",
+   ".gitignore"
+  ],
+  "why": "Secrets in a repository can be leaked. List them in .gitignore."
+ },
+ {
+  "id": 20,
+  "q": "You already have local code. When creating the GitHub repository you should:",
+  "o": [
+   "Leave 'Add a README' unchecked to avoid conflicting histories",
+   "Always add a README and a licence",
+   "Delete your local code first",
+   "Create it with the same name as your branch"
+  ],
+  "why": "An empty remote accepts your first push without a merge."
+ },
+ {
+  "id": 21,
+  "q": "Which command downloads a full copy of a remote repository?",
+  "o": [
+   "git clone <url>",
+   "git copy <url>",
+   "git download <url>",
+   "git init <url>"
+  ],
+  "why": "clone also sets up origin for you."
+ },
+ {
+  "id": 22,
+  "q": "Which command gets the newest commits from GitHub and merges them?",
+  "o": [
+   "git pull",
+   "git push",
+   "git status",
+   "git branch"
+  ],
+  "why": "pull = fetch + merge."
+ },
+ {
+  "id": 23,
+  "q": "Which command creates and switches to a branch named login?",
+  "o": [
+   "git switch -c login",
+   "git branch -c login",
+   "git merge login",
+   "git new login"
+  ],
+  "why": "-c means create."
+ },
+ {
+  "id": 24,
+  "q": "A bad commit is already pushed and shared. What is the safest undo?",
+  "o": [
+   "git revert <commit>",
+   "git reset --hard and force push",
+   "Delete the .git folder",
+   "git restore ."
+  ],
+  "why": "revert adds a new commit and leaves history intact."
+ }
+]

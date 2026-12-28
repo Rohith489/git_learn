@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitQuest - Learn Git by playing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="topbar" hidden>
+    <div class="brand">Git<span>Quest</span></div>
+    <nav>
+      <button data-nav="learn">Learn</button>
+      <button data-nav="play">Play</button>
+      <button data-nav="test">Final Test</button>
+      <button data-nav="cert">Certificate</button>
+    </nav>
+    <div class="user"><span id="userEmail"></span> <button id="logoutBtn" class="ghost">Log out</button></div>
+  </header>
+
+  <main>
+    <!-- Step 1: Login / create password -->
+    <section id="screen-auth" class="screen">
+      <div class="hero">
+        <h1>Learn Git by <span>playing</span></h1>
+        <p>26 levels, from <code>git init</code> to <code>git rebase</code>. Finish the game, pass the 25-question test with more than 80%, and earn your <strong>certificate</strong>.</p>
+        <ol class="hero-steps">
+          <li>Log in with Gmail</li>
+          <li>Learn the commands</li>
+          <li>Play levels 0 to 25</li>
+          <li>Pass the final test</li>
+          <li>Get your certificate</li>
+        </ol>
+      </div>
+      <div class="card auth">
+        <h2>Start playing</h2>
+        <div class="tabs">
+          <button id="tabLogin" class="tab active" type="button">Log in</button>
+          <button id="tabRegister" class="tab" type="button">Create account</button>
+        </div>
+        <form id="authForm" novalidate>
+          <label for="email">Gmail address (your username)</label>
+          <input id="email" type="email" autocomplete="username" maxlength="254" placeholder="you@gmail.com" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <div id="confirmWrap" hidden>
+            <label for="confirm">Confirm password</label>
+            <input id="confirm" type="password" autocomplete="new-password" maxlength="128">
+            <p class="muted small">At least 8 characters, with a letter and a number.</p>
+          </div>
+          <p id="authError" class="error" role="alert"></p>
+          <button id="authSubmit" class="primary" type="submit">Log in</button>
+        </form>
+        <p class="muted small">Passwords are salted and hashed (PBKDF2-SHA256) on the server.</p>
+      </div>
+    </section>
+
+    <!-- Step 2: Learn -->
+    <section id="screen-learn" class="screen" hidden>
+      <h2>Learn Git: the basics</h2>
+      <p class="muted">Read the commands below, then start the game. Each command is explained.</p>
+      <div id="learnList"></div>
+      <div class="card">
+        <h3>Create a GitHub account and push your first code</h3>
+        <ol id="guideList"></ol>
+      </div>
+      <button id="startGameBtn" class="primary">Start the game: Level 0</button>
+    </section>
+
+    <!-- Step 3: Game -->
+    <section id="screen-play" class="screen" hidden>
+      <div class="bar"><div id="progressFill"></div></div>
+      <p id="progressText" class="muted"></p>
+      <div id="levelGrid" class="grid"></div>
+      <div class="card">
+        <h2 id="lvlTitle"></h2>
+        <p id="lvlStory"></p>
+        <p class="task"><strong>Task:</strong> <span id="lvlTask"></span></p>
+        <div class="play-grid">
+          <div class="terminal">
+            <pre id="termOut" aria-live="polite"></pre>
+            <form id="cmdForm" autocomplete="off">
+              <span class="prompt" id="prompt">$</span>
+              <input id="cmdInput" type="text" maxlength="200" spellcheck="false" autocapitalize="off" aria-label="Type a git command">
+              <button class="primary" type="submit">Run</button>
+            </form>
+          </div>
+          <div class="graph-col">
+            <h3>Commit graph</h3>
+            <div id="graph" class="graph"></div>
+            <p id="graphNote" class="muted small"></p>
+          </div>
+        </div>
+        <p id="lvlFeedback" class="feedback" role="status"></p>
+        <div class="row">
+          <button id="hintBtn" class="ghost" type="button">Show hint</button>
+          <button id="resetBtn" class="ghost" type="button">Reset level</button>
+          <button id="nextBtn" class="primary" type="button" hidden>Next level</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps 4/5: Test -->
+    <section id="screen-test" class="screen" hidden>
+      <h2>Final Test: 25 questions</h2>
+      <p class="muted">Score more than 80% (at least 21 correct) to earn your certificate. The questions cover creating a GitHub account and pushing your first code.</p>
+      <div id="testLocked" class="card" hidden>Finish all levels (0 to 25) to unlock the test.</div>
+      <div id="testIntro" hidden><button id="beginTestBtn" class="primary">Begin test</button></div>
+      <form id="testForm" hidden></form>
+      <div id="testResult" class="card" hidden></div>
+    </section>
+
+    <!-- Step 6: Certificate -->
+    <section id="screen-cert" class="screen" hidden>
+      <div id="certLocked" class="card" hidden>Pass the final test with more than 80% to unlock your certificate.</div>
+      <div id="certNameBox" class="card" hidden>
+        <h2>You passed!</h2>
+        <form id="nameForm" novalidate>
+          <label for="certName">Full name to print on your certificate</label>
+          <input id="certName" type="text" maxlength="60" autocomplete="name">
+          <p id="nameError" class="error" role="alert"></p>
+          <button class="primary" type="submit">Create certificate</button>
+        </form>
+      </div>
+      <div id="certWrap" hidden>
+        <div id="certificate">
+          <div class="cert-inner">
+            <p class="cert-small">GITQUEST</p>
+            <h1>Certificate of Achievement</h1>
+            <p class="cert-small">This certifies that</p>
+            <p id="certPerson" class="cert-name"></p>
+            <p class="cert-body">has completed all 26 levels (0 to 25) of GitQuest and passed the Git Final Test with a score of <strong id="certScore"></strong>, demonstrating the ability to use Git from basic to advanced and to push code to GitHub.</p>
+            <div class="cert-foot">
+              <div><span id="certDate"></span><small>Date</small></div>
+              <div class="seal">GIT</div>
+              <div><span id="certId"></span><small>Certificate ID</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="row no-print">
+          <button id="printBtn" class="primary">Print / Save as PDF</button>
+          <button id="retakeBtn" class="ghost">Retake test</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="gitsim.js"></script>
+  <script src="levels.js"></script>
+  <script src="graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

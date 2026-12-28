@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GitQuest Admin</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin">
+  <!-- Login -->
+  <section id="loginView" class="login-wrap" hidden>
+    <div class="card auth">
+      <h1>Git<span>Quest</span> Admin</h1>
+      <p class="muted small">Restricted area. Password and authenticator code required.</p>
+      <form id="loginForm" novalidate>
+        <label for="aEmail">Admin email</label>
+        <input id="aEmail" type="email" autocomplete="username" maxlength="254" required>
+        <label for="aPassword">Password</label>
+        <input id="aPassword" type="password" autocomplete="current-password" maxlength="128" required>
+        <label for="aCode">Authenticator code (6 digits)</label>
+        <input id="aCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="dashView" hidden>
+    <header class="adm-top">
+      <div class="brand">Git<span>Quest</span> <em>Admin</em></div>
+      <div class="adm-right">
+        <span id="updated" class="muted small"></span>
+        <button id="refreshBtn" class="ghost" type="button">Refresh</button>
+        <span id="adminEmail" class="muted small"></span>
+        <button id="logoutBtn" class="ghost" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <p id="pageError" class="error" role="alert"></p>
+
+      <section aria-label="Overview">
+        <div id="stats" class="stat-grid"></div>
+      </section>
+
+      <section class="card" aria-label="Player progress by level">
+        <h2>Where players are</h2>
+        <p class="muted small">Number of players by levels completed. "26" means all levels finished.</p>
+        <div id="funnel" class="funnel"></div>
+      </section>
+
+      <section class="card" aria-label="Players">
+        <div class="tbl-head">
+          <h2>Players <span id="userCount" class="muted small"></span></h2>
+          <div class="tbl-tools">
+            <input id="search" type="search" placeholder="Search email or certificate name" maxlength="100" aria-label="Search players">
+            <button id="exportBtn" class="ghost" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div class="tbl-scroll">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>Player</th><th>Progress</th><th>Test</th><th>Status</th>
+                <th>Certificate</th><th>Joined</th><th>Last login</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+        <p id="emptyMsg" class="muted" hidden>No players found.</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirmDlg">
+    <form method="dialog">
+      <h3 id="dlgTitle"></h3>
+      <p id="dlgText"></p>
+      <div class="row">
+        <button id="dlgCancel" class="ghost" value="cancel">Cancel</button>
+        <button id="dlgOk" class="primary danger" value="ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
